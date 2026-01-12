@@ -37,6 +37,8 @@ header {
 .nav-links {
     display: flex;
     gap: 2rem;
+    align-items: center;
+    /* Ensure alignment */
 }
 
 .nav-links button {
@@ -53,12 +55,32 @@ header {
     color: var(--primary-color);
 }
 
-.theme-toggle {
+.theme-toggle,
+.lang-toggle {
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 1.2rem;
     padding: 0.5rem;
+}
+
+/* Explicit definitions to ensure buttons behave as expected inside flex container */
+.lang-toggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-secondary);
+    /* Match other nav links by default */
+    gap: 4px;
+}
+
+.lang-toggle:hover {
+    color: var(--primary-color);
+}
+
+.lang-toggle span {
+    font-weight: 600;
+    font-size: 0.9rem;
 }
 
 .mobile-toggle {
@@ -456,6 +478,13 @@ footer {
     background-color: var(--bg-color);
 }
 
+/* Controls Container (Desktop) */
+.controls-container {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
 /* Animations */
 @keyframes fadeIn {
     from {
@@ -477,7 +506,6 @@ footer {
         top: 100%;
         left: 0;
         right: 0;
-        right: 0;
         background: var(--bg-color);
         flex-direction: column;
         padding: 2rem;
@@ -491,7 +519,8 @@ footer {
         text-align: left;
     }
 
-    .theme-toggle {
+    .theme-toggle,
+    .lang-toggle {
         justify-content: flex-start;
     }
 
@@ -511,6 +540,22 @@ footer {
     .contact-grid {
         grid-template-columns: 1fr;
         gap: 2rem;
+    }
+
+    /* Override keys for mobile */
+    .controls-container {
+        width: 100%;
+        padding: 1rem;
+        gap: 1rem;
+        border-bottom: 1px solid var(--accent-color);
+    }
+
+    /* Reset button styles inside controls container for mobile */
+    .controls-container button {
+        border-bottom: none !important;
+        padding: 0.5rem !important;
+        width: auto !important;
+        /* Prevent stretching */
     }
 }
 
